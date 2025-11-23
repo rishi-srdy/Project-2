@@ -1,0 +1,158 @@
+/* Base + Background */
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: "Cinzel", Georgia, serif;
+  color: #f5f5f5;
+  opacity: 0;
+  animation: fadeIn 0.4s ease forwards;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(135deg, #000000, #2f2f2f 40%, #d4af37 100%);
+  z-index: -1;
+}
+@keyframes fadeIn { to { opacity: 1; } }
+
+.subtitle {
+  text-align: center;
+  margin-top: 4px;
+  font-size: 22px;
+  letter-spacing: 2px;
+  font-style: italic;
+  color: #d4af37; /* gold for 'Edition' */
+  position: relative;
+  display: inline-block;
+}
+
+.globetrotter {
+  color: #c0c0c0; /* silver base */
+  font-weight: 900;
+  text-transform: uppercase;
+  text-shadow:
+      0 0 8px #ffffff,
+      0 0 16px #d9d9d9,
+      0 0 32px #ffffff,
+      0 0 48px #cccccc;
+  filter: brightness(1.6);
+}
+
+header + .subtitle {
+  display: block;
+  margin: 10px auto 0;
+}
+
+
+header {
+  text-align: center;
+  padding: 16px;
+  background: rgba(0,0,0,0.65);
+  border-bottom: 1px solid #d4af37;
+  letter-spacing: 1px;
+}
+
+.container { max-width: 1100px; margin: 20px auto; padding: 0 16px; }
+.center { text-align: center; }
+
+.grid-2 { display: grid; grid-template-columns: 1fr 320px; gap: 24px; }
+
+.card, .instructions, .stats-box {
+  background: rgba(0,0,0,0.70);
+  border: 1px solid #d4af37;
+  border-radius: 12px;
+  padding: 16px 20px;
+  box-shadow: 0 0 12px rgba(212,175,55,0.25);
+}
+
+.instructions.compact { padding: 10px 14px; }
+.instructions h3 { margin: 8px 0 10px; }
+.instructions ul { margin: 0 0 0 18px; }
+
+/* Board */
+.board-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 70px);
+  gap: 8px;
+  justify-content: center;
+  margin: 18px 0;
+}
+.cell {
+  width: 70px; height: 70px;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(245,245,245,0.15);
+  border-radius: 10px;
+}
+.cell.active {
+  background: rgba(212,175,55,0.25);
+  border-color: #d4af37;
+  box-shadow: 0 0 12px rgba(212,175,55,0.35);
+  font-weight: bold;
+}
+
+/* Buttons */
+.btn-gold {
+  background: linear-gradient(145deg, #d4af37, #8d7931);
+  border: 2px solid #d4af37;
+  color: #fff;
+  font-size: 22px;
+  padding: 15px 40px;
+  margin: 15px;
+  border-radius: 50px;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 0 15px rgba(212,175,55,0.6);
+  transition: all 0.25s ease;
+}
+.btn-gold:hover { transform: scale(1.05); box-shadow: 0 0 25px rgba(212,175,55,0.9); }
+.btn-outline {
+  background: transparent;
+  color: #f5f5f5;
+  border: 2px solid #d4af37;
+  padding: 10px 22px;
+  margin-left: 10px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+/* Dice */
+@keyframes shake {
+  0%,100%{ transform:rotate(0deg); }
+  20%{ transform:rotate(10deg); }
+  40%{ transform:rotate(-10deg); }
+  60%{ transform:rotate(8deg); }
+  80%{ transform:rotate(-8deg); }
+}
+.dice-result { font-size: 18px; margin: 8px 0 0; }
+.dice-face { font-size: 48px; color: #d4af37; display: inline-block; margin-left: 6px; }
+.shake { animation: shake 0.5s ease; }
+
+/* Stats */
+.stats-box h3 { margin-top: 0; }
+.stats-box p { margin: 8px 0; }
+
+/* Alerts */
+.alert { margin-top: 10px; padding: 10px 14px; border-radius: 10px; background: rgba(0,0,0,0.6); border: 1px solid #aaa; }
+.event-storm { border-color:#1e90ff; box-shadow: 0 0 8px rgba(30,144,255,0.6); }
+.event-treasure { border-color:#d4af37; box-shadow: 0 0 8px rgba(212,175,55,0.7); }
+.event-blessing { border-color:#44bd32; box-shadow: 0 0 8px rgba(68,189,50,0.6); }
+.event-beast { border-color:#e84118; box-shadow: 0 0 8px rgba(232,65,24,0.6); }
+
+/* Table */
+table.score { width: 100%; border-collapse: collapse; background: rgba(0,0,0,0.70); border: 1px solid #d4af37; border-radius: 10px; overflow: hidden; }
+table.score th, table.score td { border-bottom: 1px solid rgba(212,175,55,0.25); padding: 10px 12px; text-align: center; }
+
+/* Victory */
+.victory-message {
+  background: linear-gradient(90deg, #000000, #2f2f2f 40%, #d4af37 100%);
+  color: #fff;
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid #d4af37;
+  text-align: center;
+  margin-bottom: 16px;
+  box-shadow: 0 0 14px rgba(212,175,55,0.35);
+}
